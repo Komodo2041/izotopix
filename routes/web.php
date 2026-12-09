@@ -13,3 +13,4 @@ Route::get('/showallizotopics', "App\Http\Controllers\ElementsController@showall
 
 Route::get('/serge', "App\Http\Controllers\MainController@serge");
 Route::get('/serge82', "App\Http\Controllers\MainController@serge82");
+Route::get('/npbest', "App\Http\Controllers\MainController@listNToPBest");

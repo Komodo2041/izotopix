@@ -5,7 +5,8 @@
 <div class="mt">
     <a href="/elements" class="btn btn-info">Pierwiastki Lista</a>
     <a href="/serge" class="btn btn-info">Wykres Serga</a>
-    <a href="/serge82" class="btn btn-info">Wykres Serga 82</a><br />
+    <a href="/serge82" class="btn btn-info">Wykres Serga 82</a>
+    <a href="/npbest" class="btn btn-info">Stosunek N do P</a><br />
 </div>
 
 

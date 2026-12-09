@@ -97,4 +97,13 @@ class MainController extends Controller
         }
         return view("serge82", ["res" => $res, "res2" => $res2, "res3" => $res3, "res4" => $res4, "res5" => $res5, "res6" => $res6, "res7" => $res7, "res8" => $res8]);
     }
+
+    public function listNToPBest()
+    {
+        $elements = Izotopics::where("half_life_sec", ">=", 3.15576e+8)->OrWhere("is_stable", 1)->orderByRaw('n / NULLIF(z, 0) DESC')->limit(100)->get()->toArray();
+        $p = Elements::all()->pluck("name", "z")->toArray();
+
+
+        return view("npbest", ["elements" => $elements, "p" => $p]);
+    }
 }
