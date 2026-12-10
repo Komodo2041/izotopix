@@ -16,13 +16,15 @@
         <th>N</th>
         <th>Z</th>
         <th>N/Z</th>
+        <th>-</th>
     </tr>
     @foreach ($elements AS $el)
     <tr>
-        <th>{{ $p[$el["z"]]}}</th>
-        <th>{{$el["n"]}}</th>
-        <th>{{$el["z"]}}</th>
-        <th>{{ $el["n"] / $el["z"]}}</th>
+        <td>{{ $p[$el["z"]]}}</td>
+        <td>{{$el["n"]}}</td>
+        <td>{{$el["z"]}}</td>
+        <td>{{ $el["n"] / $el["z"]}}</td>
+        <td>{{ $el["n"] + $el["z"] }}</td>
     </tr>
     @endforeach
 </table>
