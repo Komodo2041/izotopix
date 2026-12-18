@@ -95,32 +95,88 @@ class ElementsController extends Controller
 
         $save =  $request->input('save');
         $data = [];
+        $res = [];
+        $part = [];
         for ($i = 0; $i < 10; $i++) {
             $data[$i] = ["s" => "", "n" => ""];
         }
         $all = 1;
         $shorts = Elements::pluck('z', 'short')->toArray();
+        $flipShorts = array_flip($shorts);
 
         $abus = Izotopics::selectRaw("count(*) AS count, z ")->whereNotNull("abundance")->groupBy('z')->pluck("count", "z")->toArray();
 
         if ($save) {
             $data = $request->input('data');
 
+            $izotopics = [];
             foreach ($data as $key => $record) {
 
                 if (isset($shorts[$record["s"]]) && (int) $record['n'] > 0) {
 
                     $z = $shorts[$record['s']];
                     $all *= pow($abus[$z], $record['n']);
+                    for ($k = 0; $k < $record['n']; $k++) {
+                        $part[] = [$z, $abus[$z]];
+                    }
+
+                    $izotopics[$z] = Izotopics::select("abundance", 'n')->whereNotNull("abundance")->where("z", $z)->get()->toArray();
                 } else {
                     $data[$key]["s"] = "";
                     $data[$key]["n"] = "";
                 }
             }
+
+            if ($all > 1) {
+                for ($i = 0; $i < $all; $i++) {
+                    $numbers = $this->getNumbersIzo($i, $all, $part);
+                    $res[] = $this->getNewRecordIzo($part, $numbers, $izotopics, $flipShorts);
+                }
+            }
+
+            echo "<pre>";
+            print_r($res);
+            echo "</pre>";
+
             return view("zwizo", ["data" => $data, "all" => $all]);
         }
 
 
         return view("zwizo", ["data" => $data, "all" => $all]);
+    }
+
+    private function getNumbersIzo($ix, $all, $part)
+    {
+        $max = count($part);
+        $res = [];
+        for ($i = 0; $i < $max; $i++) {
+            $nr = $part[$i][1];
+            $small = floor($all / $nr);
+            $res[] = (int) floor($ix / $small);
+            $ix = $ix % $small;
+            $all = $small;
+        }
+        return $res;
+    }
+
+    private function getNewRecordIzo($part, $numbers, $izotopics, $flipShorts)
+    {
+        $max = count($part);
+        $sum = 0;
+        $used = [];
+        $proc = 1;
+
+        for ($i = 0; $i < $max; $i++) {
+            $z = $part[$i][0];
+            $n = $izotopics[$z][$numbers[$i]]["n"];
+            $proc *= $izotopics[$z][$numbers[$i]]["abundance"] / 100;
+            $s = $z + $n;
+            $name = $flipShorts[$z];
+            $used[] = $name . $s;
+            $sum += $s;
+        }
+        sort($used);
+        $name = implode("-", $used);
+        return [$sum, $proc, $used, $name];
     }
 }
