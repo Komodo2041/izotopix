@@ -58,7 +58,26 @@
         </div>
     </form>
     <br />
-    Możliwa ilość wyników: {{$all}} <br />
+
+
+    @if ($bigreso)
+    <table class="table">
+        <tr>
+            <th>Masa</th>
+            <th>Proc</th>
+            <th>Used</th>
+        </tr>
+        @foreach ($bigreso AS $record)
+        <tr @if ($record[1]> 0.01) class="green" @endif >
+            <td>{{$record[0]}}</td>
+            <td>{{$record[1]}}</td>
+            <td>{{$record[3]}}</td>
+        </tr>
+        @endforeach
+    </table>
+    <br /><br />
+
+    @endif
 </div>
 
 @endsection('content')

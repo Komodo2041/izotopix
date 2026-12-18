@@ -96,6 +96,7 @@ class ElementsController extends Controller
         $save =  $request->input('save');
         $data = [];
         $res = [];
+        $bigreso = [];
         $part = [];
         for ($i = 0; $i < 10; $i++) {
             $data[$i] = ["s" => "", "n" => ""];
@@ -134,15 +135,24 @@ class ElementsController extends Controller
                 }
             }
 
-            echo "<pre>";
-            print_r($res);
-            echo "</pre>";
+            foreach ($res as $recordo) {
+                if (isset($bigreso[$recordo[3]])) {
+                    $bigreso[$recordo[3]][1] += $recordo[1];
+                } else {
+                    $bigreso[$recordo[3]] = $recordo;
+                }
+            }
 
-            return view("zwizo", ["data" => $data, "all" => $all]);
+            usort($bigreso, function ($a, $b) {
+                return $b[0] <=> $a[0];
+            });
+
+
+            return view("zwizo", ["data" => $data, "all" => $all, "bigreso" => $bigreso]);
         }
 
 
-        return view("zwizo", ["data" => $data, "all" => $all]);
+        return view("zwizo", ["data" => $data, "all" => $all, "bigreso" => $bigreso]);
     }
 
     private function getNumbersIzo($ix, $all, $part)
