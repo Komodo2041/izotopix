@@ -89,4 +89,38 @@ class ElementsController extends Controller
 
         return view("listizo", ["res" => $results, "elements" => $elements, "stable" => $stable]);
     }
+
+    public function zwizo(Request $request)
+    {
+
+        $save =  $request->input('save');
+        $data = [];
+        for ($i = 0; $i < 10; $i++) {
+            $data[$i] = ["s" => "", "n" => ""];
+        }
+        $all = 1;
+        $shorts = Elements::pluck('z', 'short')->toArray();
+
+        $abus = Izotopics::selectRaw("count(*) AS count, z ")->whereNotNull("abundance")->groupBy('z')->pluck("count", "z")->toArray();
+
+        if ($save) {
+            $data = $request->input('data');
+
+            foreach ($data as $key => $record) {
+
+                if (isset($shorts[$record["s"]]) && (int) $record['n'] > 0) {
+
+                    $z = $shorts[$record['s']];
+                    $all *= pow($abus[$z], $record['n']);
+                } else {
+                    $data[$key]["s"] = "";
+                    $data[$key]["n"] = "";
+                }
+            }
+            return view("zwizo", ["data" => $data, "all" => $all]);
+        }
+
+
+        return view("zwizo", ["data" => $data, "all" => $all]);
+    }
 }

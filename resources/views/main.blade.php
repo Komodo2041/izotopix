@@ -5,7 +5,7 @@
 
 <a href="/elements" class="btn btn-info">Pierwiastki Lista</a>
 <a href="/serge" class="btn btn-info">Wykres Serga</a>
-
+<a href="/zwizo" class="btn btn-info">Waga związków</a>
 
 <div class="container">
     <table class="elemTable">
