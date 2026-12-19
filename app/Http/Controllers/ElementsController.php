@@ -190,4 +190,17 @@ class ElementsController extends Controller
         $name = implode("-", $used);
         return [$sum, $proc, $used, $name];
     }
+
+    public function allizo()
+    {
+
+        $elements = Elements::select("z", "name")->get()->pluck("name", "z")->toArray();
+
+        $res = [];
+        for ($i = 1; $i <= 83; $i++) {
+            $res[$i] = Izotopics::whereNotNull("abundance")->where("z", $i)->get()->toArray();
+        }
+
+        return view("allzio", ["res" => $res, "el" =>  $elements]);
+    }
 }

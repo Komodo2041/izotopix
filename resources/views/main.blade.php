@@ -7,6 +7,9 @@
 <a href="/serge" class="btn btn-info">Wykres Serga</a>
 <a href="/zwizo" class="btn btn-info">Waga związków</a>
 
+<a href="/allizo" class="btn btn-info">Lista izotopów dostepnych w przyrodzie</a>
+
+
 <div class="container">
     <table class="elemTable">
         @for ($i = 1; $i <= 7; $i++)
