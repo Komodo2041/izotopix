@@ -98,6 +98,7 @@ class ElementsController extends Controller
         $res = [];
         $bigreso = [];
         $part = [];
+        $minmax = 0;
         for ($i = 0; $i < 10; $i++) {
             $data[$i] = ["s" => "", "n" => ""];
         }
@@ -146,13 +147,13 @@ class ElementsController extends Controller
             usort($bigreso, function ($a, $b) {
                 return $b[0] <=> $a[0];
             });
+            $minmax = $bigreso[0][0] / $bigreso[count($bigreso) - 1][0];
 
-
-            return view("zwizo", ["data" => $data, "all" => $all, "bigreso" => $bigreso]);
+            return view("zwizo", ["data" => $data, "all" => $all, "bigreso" => $bigreso, "minmax" => $minmax]);
         }
 
 
-        return view("zwizo", ["data" => $data, "all" => $all, "bigreso" => $bigreso]);
+        return view("zwizo", ["data" => $data, "all" => $all, "bigreso" => $bigreso, "minmax" => $minmax]);
     }
 
     private function getNumbersIzo($ix, $all, $part)

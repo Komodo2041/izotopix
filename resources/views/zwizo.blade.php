@@ -59,8 +59,10 @@
     </form>
     <br />
 
+    Ilość wariantów : {{$all}}<br />
 
     @if ($bigreso)
+    Różnica Mas : {{$minmax}}<br />
     <table class="table">
         <tr>
             <th>Masa</th>
