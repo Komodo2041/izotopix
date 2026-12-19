@@ -191,9 +191,9 @@ class ElementsController extends Controller
         return [$sum, $proc, $used, $name];
     }
 
-    public function allizo()
+    public function allizo(Request $request)
     {
-
+        $getOne =  $request->input('getOne', 0);
         $elements = Elements::select("z", "name")->get()->pluck("name", "z")->toArray();
 
         $res = [];
@@ -201,6 +201,6 @@ class ElementsController extends Controller
             $res[$i] = Izotopics::whereNotNull("abundance")->where("z", $i)->get()->toArray();
         }
 
-        return view("allzio", ["res" => $res, "el" =>  $elements]);
+        return view("allzio", ["res" => $res, "el" =>  $elements, "tryb" => $getOne]);
     }
 }
