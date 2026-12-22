@@ -9,3 +9,5 @@ System będzie oparty o Laravel
  Wykres Serga
 
   <img src="serge.PNG" width="600" alt="Izotopy pokaz">
+  
+  Program zawiera również porównanie innych izotopów
